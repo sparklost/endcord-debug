@@ -1717,7 +1717,7 @@ class Endcord:
             self.previous_input_context = self.restore_input_text[1]
             if ephemeral:
                 break
-            if self.editing and not self.command and self.restore_input_text[1][:4] != "edit":
+            if self.editing and not self.command and self.restore_input_text[1] and self.restore_input_text[1][:4] != "edit":
                 self.restore_input_text = (self.restore_input_text[0], "edit")
             if self.reacting["id"]:
                 self.restore_input_text = (self.restore_input_text[0], "react")
@@ -3684,6 +3684,9 @@ class Endcord:
                 else:
                     object_id = self.checkpoint
                     tp = True
+            elif object_id == "special clear" and self.fun:
+                self.checkpoint = None
+                self.update_extra_line("Teleportation point removed.", color=self.colors[9])
             channel_id, _, guild_id, _, parent_hint = self.find_parents_from_id(object_id)
             if channel_id == guild_id:
                 channel_id = None
@@ -5133,6 +5136,8 @@ class Endcord:
                 spoiler_index = 0
             if not (max_spoiler or spoiler_index):
                 self.messages[msg_index]["spoiled"] = [1000]
+            elif spoiler_index >= 1000:
+                self.messages[msg_index]["spoiled"] = [spoiler_index]
             else:
                 self.messages[msg_index]["spoiled"] = [min(spoiler_index, max_spoiler)]
         self.update_chat(keep_selected=True, scroll=False, change_id=self.messages[msg_index]["id"], change_type=3)

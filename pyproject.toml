@@ -49,3 +49,6 @@ mini_exclude_deps = ["numpy", "soundfile", "soundcard"]
 micro_exclude_deps = ["numpy", "soundfile", "soundcard", "orjson", "pycryptodome"]
 medium_deps = ["pillow", "dave-py", "pynacl"]
 windowed_deps = ["pygobject", "pycairo", "pystray"]
+
+[tool.uv.sources]
+windows-curses = { git = "https://github.com/zephyrproject-rtos/windows-curses", rev = "refs/pull/88/head", marker = "python_version >= '3.15'" }
