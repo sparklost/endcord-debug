@@ -1236,7 +1236,7 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
         compiler = "--clang"
     elif mingw:
         compiler = "--mingw64"
-    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings"]# , "no_unraisable"]   # no_annotations
+    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings"]   # , "no_unraisable"]   # no_annotations
     hidden_imports = ["uuid"]
     exclude_imports = ["cython", "tkinter", "zstandard"]
     package_data = []
@@ -1281,7 +1281,7 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
                 "--include-data-dir=.gtk/lib=gtk/lib",
                 "--include-raw-dir=.gtk/bin=gtk/bin",
             ]
-            options += ["--windows-console-mode=attach"]
+            # options += ["--windows-console-mode=disable"]
         hidden_imports += [
             "winrt.windows.foundation",
             "winrt.windows.ui.notifications",
