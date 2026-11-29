@@ -1236,7 +1236,7 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
         compiler = "--clang"
     elif mingw:
         compiler = "--mingw64"
-    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings", "no_unraisable"]   # no_annotations
+    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings"]# , "no_unraisable"]   # no_annotations
     hidden_imports = ["uuid"]
     exclude_imports = ["cython", "tkinter", "zstandard"]
     package_data = []
