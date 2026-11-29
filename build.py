@@ -1310,7 +1310,7 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
         "--include-module=" + ",".join(hidden_imports),
         "--nofollow-import-to=" + ",".join(exclude_imports),
         "--include-package-data=" + ",".join(package_data),
-        # "--experimental=no-module-globals-deleted",
+        "--experimental=no-module-globals-deleted",
         "--static-libpython=yes" if static_python else "",
         "--no-deployment-flag=self-execution",   # -c and -m flags are safely handled by argparser
         "--no-prefer-source-code",
