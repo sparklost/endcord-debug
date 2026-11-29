@@ -1236,7 +1236,7 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
         compiler = "--clang"
     elif mingw:
         compiler = "--mingw64"
-    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings"]   # , "no_unraisable"]   # no_annotations
+    python_flags = ["no_asserts", "no_docstrings", "no_site", "no_warnings", "no_unraisable"]   # no_annotations
     hidden_imports = ["uuid"]
     exclude_imports = ["cython", "tkinter", "zstandard"]
     package_data = []
@@ -1263,9 +1263,13 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
         hidden_imports += ["av.sidedata.encparams", "av.utils", "av._cyutil"]
     if level not in ("MINI", "MICRO"):
         package_data += ["soundcard"]
-    # if windowed:
-    #     options += ["--gi-version=Gtk=3.0", "--gi-version=Gdk=3.0"]
-    #     patch_pygobject()
+    if windowed:
+        options += [
+            "--gi-version=Gtk=3.0", "--gi-version=Gdk=3.0",
+            "--gi-version=Pango=1.0", "--gi-version=PangoCairo=1.0",
+            "--gi-version=GdkPixbuf=2.0",
+        ]
+        # patch_pygobject()
 
     # platform-specific
     if sys.platform == "linux":
@@ -1281,7 +1285,10 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
                 "--include-data-dir=.gtk/lib=gtk/lib",
                 "--include-raw-dir=.gtk/bin=gtk/bin",
             ]
-            # options += ["--windows-console-mode=disable"]
+            options += [
+                # "--windows-console-mode=disable",
+                "--no-deployment-flag=gi-runtime-namespaces",
+            ]
         hidden_imports += [
             "winrt.windows.foundation",
             "winrt.windows.ui.notifications",
