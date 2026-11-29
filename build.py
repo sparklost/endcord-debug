@@ -1263,9 +1263,9 @@ def build_with_nuitka(level, onedir, clang, mingw, compile_deps, print_cmd=False
         hidden_imports += ["av.sidedata.encparams", "av.utils", "av._cyutil"]
     if level not in ("MINI", "MICRO"):
         package_data += ["soundcard"]
-    if windowed:
-        options += ["--gi-version=Gtk=3.0", "--gi-version=Gdk=3.0"]
-        # patch_pygobject()
+    # if windowed:
+    #     options += ["--gi-version=Gtk=3.0", "--gi-version=Gdk=3.0"]
+    #     patch_pygobject()
 
     # platform-specific
     if sys.platform == "linux":
