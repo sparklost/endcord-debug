@@ -1,21 +1,20 @@
-Bump dependencies
-Switch to python 3.15
-    update workflows
-    test all platforms on endcord-debug
+Fix dm status sign color in tree
+Fix endcord-gui on windows
+    test pure gvsbuild
+    test nuitka 4.4
+New project name: donacord/donaflux/donanet
+Move website to donacord.github.io
+Add nightly builds
 
-New project name ???
-Move website to projectname.github.io
-Add nightly builds?
-
-endflux/donaflux extension
+endflux extension
     setup fluxer server with bridge
     publish
-    add auth.py patch
 
 CORE EASY:
 Add inbox
 Add scheduled messages
 Add reminders
+Add selectable window screen recording on x11
 Add system sound recording option to voice call
 Add stream calls (mix mic and system with toggles)
 
@@ -38,3 +37,4 @@ Update tui.py to support 255+ color pairs
 
 EXTENSIONS:
 endcord-p2p-network (name subject to change)
+endcord-zmachine (cielt side)

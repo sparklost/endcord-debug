@@ -136,8 +136,8 @@ Note: installations from these sources are coming directly from endcord develope
 - [Build](#building) endcord, standalone executable can be found in `./dist/endcord.exe`
 - It is recommended to use [endcord-gui](docs/faq.md#gui-windowed-mode) on Windows.
 
-Install [WezTerm](https://wezterm.org/) (recommended), [windows terminal](https://github.com/microsoft/terminal), [cmder](https://github.com/cmderdev/cmder), or any other modern terminal. And run exe from there. If built with windowed mode, terminal is not required to use endcord.  
-WezTerm proved to introduce the least drawing issues.  
+Install [WezTerm](https://wezterm.org/), [alacritty](https://alacritty.org/), [windows terminal](https://github.com/microsoft/terminal), or any other modern terminal. And run exe from there. If built with windowed mode, terminal is not required to use endcord.  
+WezTerm and alacritty proved to introduce the least drawing issues.  
 Cmder settings: "Mouse" > check "Send mouse events to console" and "Mark/Copy" > uncheck "Intelligent mode", and set "Main console font" and "Alternative font" to same monospace font.  
 Emoji are known to work only with WezTerm but many will fail to draw and mess-up the UI, so its best to set `emoji_as_text = True` in config.  
 Optional dependency for spellchecking: [aspell](https://github.com/adamyg/aspell-win32). It is expected to be installed in `C:\Program Files (x86)\`. Alongside with base aspell, dictionary must be installed, even en_US.  
@@ -205,7 +205,7 @@ Finally nuitka will bundle this custom built Python version in the resulting bin
 Built endcord binary will be few MB smaller and run a little faster.  
 
 ### Free-threaded Python
-Endcord does work with free-threaded python (3.14 only), and it significantly improves media player performance with large video resolutions, by allowing decoding, video and sound playing to be run in separate CPU threads, completely removing crackling sound when playing on high "terminal resolution".  
+Endcord does work with free-threaded python, and it significantly improves media player performance with large video resolutions, by allowing decoding, video and sound playing to be run in separate CPU threads, completely removing crackling sound when playing on high "terminal resolution".  
 This comes at the cost of much larger binary, increased CPU and RAM usage.  
 Currently nuitka [doesn't support free-threaded mode](<https://github.com/Nuitka/Nuitka/issues/3062>) yet. Pyinstaller (without `--nuitka` flag) does build it successfully.  
 To make it use freethreaded python run `python build.py` (not `uv`!) with `--freethreaded` argument.  
